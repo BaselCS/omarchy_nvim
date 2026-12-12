@@ -114,3 +114,17 @@ end, { desc = "Run current Python file (F5)", silent = false })
 
 -- الخروج من وضع الإدخال في الطرفية باستخدام jj
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { noremap = true })
+
+-- تبديل عرض نصوص الأخطاء الجانبية (virtual_text) مع حفظ الإعداد الأصلي
+local saved_virtual_text = nil
+vim.keymap.set("n", "<leader>uv", function()
+	local current = vim.diagnostic.config().virtual_text
+	if current then
+		saved_virtual_text = current
+		vim.diagnostic.config({ virtual_text = false })
+		vim.notify("تم إخفاء نصوص الأخطاء الجانبية", vim.log.levels.INFO)
+	else
+		vim.diagnostic.config({ virtual_text = saved_virtual_text or true })
+		vim.notify("تم إظهار نصوص الأخطاء الجانبية", vim.log.levels.INFO)
+	end
+end, { desc = "Toggle Inline Diagnostics (Virtual Text)" })

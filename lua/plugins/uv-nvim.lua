@@ -6,7 +6,19 @@ return {
 	},
 	opts = {
 		picker_integration = true,
-		keymaps = false,
+		keymaps = {
+			prefix = "<leader>x",
+			commands = true,
+			run_file = true,
+			run_selection = true,
+			run_function = true,
+			venv = true,
+			init = true,
+			add = false, -- Handled by live PyPI search picker (<leader>xa)
+			remove = true,
+			sync = true,
+			sync_all = true,
+		},
 
 		-- Auto-activate virtual envs when found
 		auto_activate_venv = true,

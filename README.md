@@ -1,6 +1,16 @@
-# ⚡ Neovim Flutter & Development Setup
+# ⚡ Omarchy Neovim (Flutter, Python & Full-Stack)
 
-Full-featured Neovim environment tailored for **Flutter, Dart, Python, and Full-Stack Development** with 100% VS Code parity (Tap-to-Jump, Gutter Icons, Image Previews, Auto-Const on Save, and Runtime Problem Modals).
+Full-featured **LazyVim-based Neovim** environment tailored for **Flutter/Dart, Python/AI-ML, Jupyter Notebooks, and Full-Stack Development** on **Omarchy** — featuring live theme hot-reload, transparent UI, VS Code-parity Flutter tooling, `uv`-powered Python workflows, and seamless remote clipboard support.
+
+---
+
+## ✨ Highlights
+
+- **Flutter & Dart Suite:** Hot reload/restart, Tap-to-Inspect widget jumping, DevTools WebView launcher, floating Dev Log, live `pub.dev` package picker, inline Material/Cupertino icon & image previews, and auto-`const` / `dart fix` on save.
+- **Python & AI/ML (`uv` + `basedpyright` + `ruff`):** Auto-detected `.venv`, heavy ML directory exclusions (`datasets`, `data`, `runs`), inlay hints, live PyPI package search & install via `uv add`, and floating terminal runner.
+- **Jupyter Notebooks (`.ipynb`):** `pyworks.nvim` + `molten-nvim` + `image.nvim` (Kitty/Ghostty protocol) for inline plot and image rendering.
+- **Smart Completion & Multi-Cursor:** `blink.cmp` with `<CR>` accept, constructor auto-brackets, signature help, and `vim-visual-multi` compatibility.
+- **Omarchy Integration:** Live theme hot-reloading, transparent editor & Lualine backgrounds, and Wayland/tmux/SSH/Herdr clipboard sync (`OmarchyRemoteClipboard`).
 
 ---
 
@@ -14,31 +24,56 @@ Full-featured Neovim environment tailored for **Flutter, Dart, Python, and Full-
 | `<leader>Fq` | **Flutter Quit** | Stops running debug session |
 | `<leader>Fd` | **Select Device** | Switch target (Android Emulator, Linux Desktop, Phone) |
 | `<leader>Fe` | **Emulators** | List and launch Android AVDs |
-| `<leader>Fi` | **Tap-to-Inspect Mode** | Toggle on-device inspect: **Tap any widget on phone to jump to code!** |
+| `<leader>Fi` | **Tap-to-Inspect Mode** | Toggle on-device inspect: **Tap any widget on phone to jump to code** |
 | `<leader>Fo` | **Widget Tree Outline** | Opens interactive sidebar widget hierarchy |
-| `<leader>Ft` | **Open DevTools** | Launches Google Flutter DevTools in Zen browser |
-| `<leader>Fl` | **Toggle Dev Log** | Opens live console logs & framework output |
+| `<leader>Fv` | **Open DevTools (WebView)** | Launches Flutter DevTools in Chromium/Chrome/Brave/Zen or PyWebView |
+| `<leader>Fl` | **Toggle Dev Log (Float)** | Opens floating console logs (`q`/`<Esc>` to close, `c` to clear) |
 | `<leader>Fp` | **Flutter Pub Get** | Fetch dependencies |
 | `<leader>FP` | **Flutter Pub Upgrade** | Upgrade dependencies |
 | `<leader>Fa` | **Search & Add Package** | Live fuzzy-search `pub.dev` and install dependency |
 | `<leader>FA` | **Search & Add Dev Package** | Live fuzzy-search `pub.dev` and install dev dependency |
-| `<leader>Ff` | **Dart Fix (File)** | Auto-add all `const`, remove redundant `Container`s in current file |
+| `<leader>Ff` | **Dart Fix (File)** | Auto-add `const` and fix lints in current file |
 | `<leader>FF` | **Dart Fix (Project)** | Auto-fix all lints across entire project |
 | `<leader>Fw` | **Quick Widget Actions** | Wrap with `Widget`, `Column`, `Row`, `Padding`, `Center`, or Remove Widget |
-| `<leader>Fv` | **Preview Image Asset** | Opens floating graphic preview for image path under cursor |
 
 ---
 
-## 🖼️ Icons & Image Previews
+## 🐍 Python, `uv` & Jupyter Notebooks
+
+### LSP & Tooling
+- **`basedpyright`**: Auto-detects project `.venv/bin/python`, enables library type analysis (for `cv2`, `ultralytics`, etc.), inlay hints, and excludes `node_modules`, `__pycache__`, `.venv`, `datasets`, `data`, and `runs`.
+- **`ruff`**: Fast linting and formatting (hover delegated to `basedpyright`).
+
+### Python Keybindings
+| Shortcut | Description | Action / Details |
+|---|---|---|
+| `<leader>rp` | **Run Python File** | Saves and runs current `.py` file in a centered floating terminal |
+| `<leader>xa` / `<leader>pa` | **PyPI: Add Dependency** | Live-search top PyPI packages with metadata preview and run `uv add` |
+| `<leader>xA` / `<leader>pA` | **PyPI: Add Dev Dependency** | Live-search PyPI and run `uv add --dev` |
+| `<leader>x*` | **`uv.nvim` Commands** | Run file/selection/function, manage venvs, `uv sync` |
+| `<leader>jp` | **Activate Pyworks** | Enable `pyworks.nvim` & `molten-nvim` keymaps in `.ipynb` notebooks |
+
+---
+
+## ✍️ Completion, AI & Diagnostics
+
+| Shortcut | Description | Action / Details |
+|---|---|---|
+| `<CR>` / `<Tab>` | **Accept / Navigate** | `blink.cmp` Enter-to-accept, `<Tab>`/`<C-j>` next, `<S-Tab>`/`<C-k>` prev + signature |
+| `<leader>ac` | **Toggle Copilot** | Enable or disable GitHub Copilot |
+| `<leader>us` | **Toggle Harper-LS** | Start/stop on-demand English grammar & spell checker (`markdown`, `gitcommit`, `python`, `dart`) |
+| `<leader>uv` | **Toggle Inline Diagnostics** | Show or hide `virtual_text` diagnostic messages |
+| `Ctrl-n` (VM) | **Multi-Cursor** | `vim-visual-multi` with automatic `blink.cmp` keymap restoration on exit |
+
+---
+
+## 🖼️ Icons, Colors & Image Previews
 
 | Shortcut | Description | Action |
 |---|---|---|
 | `<leader>uI` | **Toggle Icons & Images** | Turn on/off Gutter and Inline Material/Cupertino Icons & Image thumbnails |
-| `<leader>Fv` | **Floating Image View** | Preview `.png`, `.jpg`, `.svg`, `.webp` in rounded Ghostty popup |
 | `<leader>uC` | **Toggle Color Highlights** | Toggle inline color swatches (`#hex`, `Colors.blue`) |
-
-* **Gutter Sign Column:** Material Icons (`󰐕 ` next to line 93) and Image thumbnails (`  `) show directly in the line numbers column.
-* **Inline Previews:** Glyphs appear directly in code next to `Icons.<name>` and image asset strings.
+| `<leader>Fv` | **Floating Image View** | Preview `.png`, `.jpg`, `.svg`, `.webp` in rounded popup (from `flutter-icons.lua`) |
 
 ---
 
@@ -65,7 +100,7 @@ Full-featured Neovim environment tailored for **Flutter, Dart, Python, and Full-
 | `<leader>ca` | **Code Action / Quick Fix** |
 | `<leader>cr` | **Rename Symbol** (Project-wide) |
 | `<leader>cf` | **Format Document** |
-| `:w` (Save) | **Auto-Const & Organize Imports** (Auto-fixes const keywords on save) |
+| `:w` (Save) | **Autoformat & Auto-Const** (Formats on save and fixes Dart `const` keywords) |
 
 ---
 
@@ -78,8 +113,16 @@ Full-featured Neovim environment tailored for **Flutter, Dart, Python, and Full-
 | `<F11>` | Step Into |
 | `<F12>` | Step Out |
 | `<leader>db` | Toggle Breakpoint on line |
-| `<leader>du` | Toggle DAP UI (Scopes, Call Stack, Watches, Breakpoints) |
+| `<leader>du` | Toggle DAP UI (Scopes, Call Stack, Watches, Breakpoints — manual toggle, no auto-open) |
 | `<leader>dr` | Open DAP REPL Console |
+
+---
+
+## 🎨 UI, Transparency & Remote Clipboard
+
+- **Transparent UI:** `plugin/after/transparency.lua` and `lua/plugins/lualine-transparent.lua` keep editor, floats, Neo-tree, Notify, and Lualine backgrounds transparent to match the terminal.
+- **Omarchy Theme Hot-Reload:** Automatically syncs Neovim colorschemes with Omarchy system themes.
+- **Remote Clipboard (`OmarchyRemoteClipboard`):** Automatically bridges Wayland (`wl-copy`/`wl-paste`), `tmux` buffers, `herdr`, and SSH OSC 52 without blocking on unanswered OSC 52 read queries.
 
 ---
 
